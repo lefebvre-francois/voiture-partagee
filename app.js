@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const API = 'COLLE_ICI_L_ADRESSE_DU_SCRIPT', MAXKM = 500;
+const API = 'https://script.google.com/macros/s/AKfycbwl6IPqQCUW9_iWUZBo5AOM8VEYdfWDsJnq230miiRp-JAh4lJOEy5dXYz-bPzfojX0/exec', MAXKM = 500;
 const $ = i => document.getElementById(i), eur = new Intl.NumberFormat('fr-BE', {style: 'currency', currency: 'EUR'});
 const ls = {get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 const h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
