@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frais de voiture</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1f6f5c"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f6f5f1;--cd:#fff;--tx:#1d1d1b;--mu:#6b6a65;--bd:#e2e0d9;--ac:#1f6f5c;--ax:#fff;--bad:#b3261e;--wn:#8a5a00;--wb:#fff3d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--cd:#222221;--tx:#efeee9;--mu:#a09f98;--bd:#383836;--ac:#4fb59d;--ax:#10211d;--bad:#f2b8b5;--wn:#f0c674;--wb:#3a3118}}
+:root[data-theme="dark"]{--bg:#161615;--cd:#222221;--tx:#efeee9;--mu:#a09f98;--bd:#383836;--ac:#4fb59d;--ax:#10211d;--bad:#f2b8b5;--wn:#f0c674;--wb:#3a3118}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:22px;margin:0 0 10px}h2{font-size:16px;margin:0 0 10px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--cd);color:var(--mu)}
+.warn{background:var(--wb);color:var(--wn);border-color:transparent}
+label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.f{margin-bottom:10px}
+button{font:inherit;font-weight:600;padding:11px 16px;border:0;border-radius:10px;background:var(--ac);color:var(--ax);cursor:pointer;width:100%}
+button.g{background:transparent;color:var(--mu);border:1px solid var(--bd);font-weight:400;width:auto;padding:6px 12px;font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.seg button{background:var(--bg);color:var(--tx);border:1px solid var(--bd);font-weight:500}
+.seg button.on{background:var(--ac);color:var(--ax);border-color:var(--ac)}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}.ln:first-child{border-top:0}
+.m{color:var(--mu);font-size:13px}.big{font-weight:700;font-size:18px;white-space:nowrap}
+#msg{margin:8px 0 0;font-size:14px}.err{color:var(--bad)}.ok{color:var(--ac)}.wn{color:var(--wn)}
+.open{border-color:var(--ac)}.chk label,.cz{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx);margin:0 0 6px}.chk input,.cz input{width:auto}.rw{display:flex;align-items:center;gap:8px;margin:0 0 8px}.rw label{flex:1;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx);margin:0}.rw .pi{width:84px;text-align:right}.rw .u{color:var(--mu);font-size:14px}.rw{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;background:var(--bg);margin:0 0 6px}.rw .r{margin-left:auto;text-align:right;min-width:96px}.rw .ip{display:flex;gap:6px;align-items:center;justify-content:flex-end}.rw .am{font-weight:600;font-size:15px}.rw .sm{font-size:12px;color:var(--mu)}.sg{display:inline-flex;border:1px solid var(--bd);border-radius:99px;overflow:hidden;margin:4px 0 8px}.sg button{width:auto;padding:4px 12px;font-size:13px;font-weight:500;border-radius:0;background:transparent;color:var(--mu)}.sg button.on{background:var(--ac);color:var(--ax)}.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.hd label{margin:0}.hd select{width:auto;padding:6px 10px;font-size:14px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--bd);margin-bottom:14px}.tabs button{padding:11px 4px;font-size:14px;background:transparent;color:var(--mu);border-radius:0;border-bottom:3px solid transparent;font-weight:500}.tabs button.on{color:var(--tx);border-bottom-color:var(--ac)}#cp .pc{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin:6px 0}
+</style></head><body><main>
+<h1>🚗 Frais de voiture</h1>
+<div class="bar"><span class="pill" id="who"></span><span class="pill" id="net"></span><span class="pill warn" id="q" hidden></span></div>
+
+<section id="login" class="card" hidden><h2>Connexion</h2><label for="lc">Colle ton code personnel</label><input id="lc" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="lb" style="margin-top:10px">Valider</button><p id="lm" class="m err"></p></section>
+<div id="app" hidden><nav class="tabs"><button id="t1" class="on">Nouveau trajet</button><button id="t2">Soldes</button><button id="t3">Calculatrice</button></nav>
+<div id="pg1"><div id="opens"></div>
+
+<section class="card"><h2>Nouveau trajet</h2>
+<div class="seg"><button id="m1" class="on">Nombre de km</button><button id="m2">Compteur</button></div>
+<div id="a1" class="f"><label for="k">Km parcourus</label><input id="k" type="number" inputmode="decimal" min="0" placeholder="ex. 42"></div>
+<div id="a2" class="f" hidden><div class="r2"><div><label for="s">Compteur au départ</label><input id="s" type="number" inputmode="numeric" min="0" placeholder="ex. 84210"></div>
+<div><label for="e">Compteur au retour (facultatif)</label><input id="e" type="number" inputmode="numeric" min="0" placeholder="laisser vide = en cours"></div></div></div>
+<div class="f"><div class="hd"><label>Qui doit payer ?</label><select id="sp" aria-label="Répartition"><option value="eq">Parts égales</option><option value="cu">Personnalisé (%)</option></select></div><p id="tt" class="m"></p><div id="pc" class="chk"></div></div>
+<div class="f"><label for="d">Date (aujourd’hui par défaut)</label><input id="d" type="date"></div>
+<div class="f"><label for="n">Note (facultatif)</label><input id="n" maxlength="80" placeholder="ex. Courses, chantier…"></div>
+<button id="go">Enregistrer</button><p id="msg" role="status"></p></section></div>
+<div id="pg2" hidden><section class="card"><h2>Soldes (tarif <span id="rt"></span>/km)</h2><div id="bal"></div></section>
+
+<section class="card"><h2>Historique</h2><div id="h"></div></section></div>
+<div id="pg3" hidden><section class="card"><div class="hd"><h2 style="margin:0">Calculatrice de trajet</h2><select id="cm" aria-label="Mode"><option value="k">Nombre de km</option><option value="c">Compteur</option></select></div>
+<p class="m">Estimation rapide, non enregistrée dans le Sheet.</p>
+<div id="c1" class="f"><label for="ck">Km parcourus</label><input id="ck" type="number" inputmode="decimal" min="0" placeholder="ex. 120"></div>
+<div id="c2" hidden><div class="r2"><div><label for="cs">Compteur au départ</label><input id="cs" type="number" inputmode="numeric" min="0"></div><div><label for="ce">Compteur à l’arrivée</label><input id="ce" type="number" inputmode="numeric" min="0"></div></div><div class="f"><button id="csv" type="button">Mémoriser le départ</button></div><p id="cst" class="m"></p><button id="cnew" class="g" type="button" style="margin-bottom:10px" hidden>Nouveau calcul</button></div>
+<div class="ln"><div class="m">Distance</div><div class="big" id="cd">—</div></div>
+<div class="ln"><div class="m">Coût estimé (<span id="cr"></span>/km)</div><div class="big" id="cc">—</div></div>
+<p id="cmsg" class="m err"></p></section></div></div>
+</main>
+<script src="app.js" defer></script></body></html>
